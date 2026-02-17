@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@elevator-simulator/shared-types": ["./packages/shared-types/src/index.ts"],
+      "@elevator-simulator/simulation-engine": ["./packages/simulation-engine/src/index.ts"],
+      "@elevator-simulator/scoring-engine": ["./packages/scoring-engine/src/index.ts"],
+      "@elevator-simulator/strategy-sdk": ["./packages/strategy-sdk/src/index.ts"],
+      "@elevator-simulator/testing-utils": ["./packages/testing-utils/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/**/*",
+    "apps/**/*",
+    "services/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build"
+  ]
+}

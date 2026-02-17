@@ -1,0 +1,444 @@
+/**
+ * 科技感背景样式
+ * 提供网格背景、渐变叠加和浮动粒子效果
+ */
+
+/* 基础科技感背景 */
+.tech-background {
+  position: relative;
+  background: linear-gradient(135deg, #0a0f1a 0%, #0d1117 50%, #0a0f1a 100%);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* 网格背景 */
+.tech-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 204, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 204, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* 对角网格叠加 */
+.tech-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(0, 204, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(0, 204, 255, 0.02) 1px, transparent 1px);
+  background-size: 100px 100px;
+  pointer-events: none;
+}
+
+/* 渐变光晕效果 */
+.tech-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.tech-glow-primary {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 204, 255, 0.15) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+}
+
+.tech-glow-secondary {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 136, 255, 0.1) 0%, transparent 70%);
+  bottom: -100px;
+  left: -100px;
+}
+
+.tech-glow-accent {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 255, 200, 0.08) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 浮动粒子容器 */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 单个粒子 */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 204, 255, 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
+  animation: particle-float 20s infinite linear;
+}
+
+.particle:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.particle:nth-child(2) {
+  left: 20%;
+  animation-delay: -5s;
+  animation-duration: 30s;
+}
+
+.particle:nth-child(3) {
+  left: 30%;
+  animation-delay: -10s;
+  animation-duration: 22s;
+}
+
+.particle:nth-child(4) {
+  left: 40%;
+  animation-delay: -15s;
+  animation-duration: 28s;
+}
+
+.particle:nth-child(5) {
+  left: 50%;
+  animation-delay: -8s;
+  animation-duration: 24s;
+}
+
+.particle:nth-child(6) {
+  left: 60%;
+  animation-delay: -3s;
+  animation-duration: 26s;
+}
+
+.particle:nth-child(7) {
+  left: 70%;
+  animation-delay: -12s;
+  animation-duration: 32s;
+}
+
+.particle:nth-child(8) {
+  left: 80%;
+  animation-delay: -18s;
+  animation-duration: 21s;
+}
+
+.particle:nth-child(9) {
+  left: 90%;
+  animation-delay: -6s;
+  animation-duration: 27s;
+}
+
+.particle:nth-child(10) {
+  left: 5%;
+  animation-delay: -20s;
+  animation-duration: 29s;
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* 扫描线效果 */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 204, 255, 0.5) 50%,
+    transparent 100%
+  );
+  animation: scan-line-move 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan-line-move {
+  0% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* 霓虹发光效果 */
+.neon-glow {
+  box-shadow:
+    0 0 5px rgba(0, 204, 255, 0.5),
+    0 0 10px rgba(0, 204, 255, 0.3),
+    0 0 20px rgba(0, 204, 255, 0.2);
+}
+
+.neon-glow-strong {
+  box-shadow:
+    0 0 10px rgba(0, 204, 255, 0.8),
+    0 0 20px rgba(0, 204, 255, 0.5),
+    0 0 40px rgba(0, 204, 255, 0.3);
+}
+
+/* 电梯发光效果 */
+.elevator-glow {
+  filter: drop-shadow(0 0 8px rgba(0, 204, 255, 0.6));
+}
+
+.elevator-glow-moving {
+  filter: drop-shadow(0 0 12px rgba(0, 204, 255, 0.8));
+  animation: elevator-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes elevator-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(0, 204, 255, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(0, 204, 255, 0.9));
+  }
+}
+
+/* 文字发光效果 */
+.text-glow {
+  text-shadow:
+    0 0 5px rgba(0, 204, 255, 0.5),
+    0 0 10px rgba(0, 204, 255, 0.3);
+}
+
+.text-glow-strong {
+  text-shadow:
+    0 0 10px rgba(0, 204, 255, 0.8),
+    0 0 20px rgba(0, 204, 255, 0.5),
+    0 0 30px rgba(0, 204, 255, 0.3);
+}
+
+/* 边框发光效果 */
+.border-glow {
+  border: 1px solid rgba(0, 204, 255, 0.3);
+  box-shadow:
+    inset 0 0 10px rgba(0, 204, 255, 0.1),
+    0 0 10px rgba(0, 204, 255, 0.2);
+}
+
+/* 卡片科技感样式 */
+.tech-card {
+  background: linear-gradient(135deg, rgba(26, 31, 46, 0.9) 0%, rgba(13, 17, 23, 0.9) 100%);
+  border: 1px solid rgba(0, 204, 255, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+  border-color: rgba(0, 204, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 204, 255, 0.15);
+}
+
+/* 按钮科技感样式 */
+.tech-button {
+  background: linear-gradient(135deg, rgba(0, 204, 255, 0.2) 0%, rgba(0, 136, 255, 0.2) 100%);
+  border: 1px solid rgba(0, 204, 255, 0.4);
+  color: #00ccff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.tech-button:hover {
+  background: linear-gradient(135deg, rgba(0, 204, 255, 0.3) 0%, rgba(0, 136, 255, 0.3) 100%);
+  border-color: rgba(0, 204, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 204, 255, 0.3);
+}
+
+.tech-button:active {
+  transform: translateY(1px);
+}
+
+.tech-button-primary {
+  background: linear-gradient(135deg, #00ccff 0%, #0088ff 100%);
+  color: #0a0f1a;
+  border: none;
+}
+
+.tech-button-primary:hover {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  box-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
+}
+
+/* 输入框科技感样式 */
+.tech-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 204, 255, 0.2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #c9d1d9;
+  transition: all 0.3s ease;
+}
+
+.tech-input:focus {
+  outline: none;
+  border-color: rgba(0, 204, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 204, 255, 0.2);
+}
+
+.tech-input::placeholder {
+  color: #6b7a8f;
+}
+
+/* 分隔线科技感样式 */
+.tech-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 204, 255, 0.3) 50%,
+    transparent 100%
+  );
+  margin: 20px 0;
+}
+
+/* 角标装饰 */
+.tech-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(0, 204, 255, 0.5);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.tech-corner-tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.tech-corner-tr {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+.tech-corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+
+.tech-corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* 数据流动画 */
+.data-flow {
+  position: relative;
+  overflow: hidden;
+}
+
+.data-flow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 204, 255, 0.1) 50%,
+    transparent 100%
+  );
+  animation: data-flow-move 3s ease-in-out infinite;
+}
+
+@keyframes data-flow-move {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* 状态指示器 */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-indicator-online {
+  background: #4caf50;
+  box-shadow: 0 0 8px #4caf50;
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+.status-indicator-busy {
+  background: #ff9800;
+  box-shadow: 0 0 8px #ff9800;
+}
+
+.status-indicator-offline {
+  background: #f44336;
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .tech-glow-primary,
+  .tech-glow-secondary,
+  .tech-glow-accent {
+    display: none;
+  }
+
+  .tech-background::before,
+  .tech-background::after {
+    background-size: 30px 30px;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@elevator-simulator/simulation-engine",
+  "version": "1.0.0",
+  "description": "Deterministic elevator simulation engine",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@elevator-simulator/shared-types": "file:../shared-types",
+    "@elevator-simulator/strategy-sdk": "file:../strategy-sdk"
+  },
+  "devDependencies": {
+    "@types/seedrandom": "^3.0.8",
+    "seedrandom": "^3.0.5",
+    "typescript": "^5.5.0"
+  }
+}

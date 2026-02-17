@@ -1,0 +1,25 @@
+{
+  "name": "@elevator-game/scoring-engine",
+  "version": "1.0.0",
+  "description": "电梯模拟器游戏评分系统引擎",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts"
+  },
+  "keywords": [
+    "elevator",
+    "simulation",
+    "scoring",
+    "game"
+  ],
+  "author": "Game Designer",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@elevator-simulator/strategy-sdk",
+  "version": "1.0.0",
+  "description": "Strategy SDK for elevator scheduling algorithms",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@elevator-simulator/shared-types": "file:../shared-types"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

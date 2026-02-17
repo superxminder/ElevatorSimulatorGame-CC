@@ -1,0 +1,22 @@
+{
+  "name": "@elevator-simulator/shared-types",
+  "version": "1.0.0",
+  "description": "Core type definitions for elevator simulation",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
